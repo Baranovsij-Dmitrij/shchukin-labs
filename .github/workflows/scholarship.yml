@@ -1,0 +1,21 @@
+name: Scholarship
+on:
+  push:
+    branches: [lab-06]
+  pull_request:
+    branches: [lab-06]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+      - if: github.event_name == 'push'
+        run: python3 scholarship.py > rules.html
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scholarship-rules
+          path: rules.html
