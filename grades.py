@@ -3,6 +3,10 @@ from math import isfinite
 
 def summarize(text, threshold=7):
     grades = [float(token) for token in text.split()]
+    if not grades:
+        raise ValueError("Введите хотя бы одну оценку")
+    if not all(isfinite(x) and 0 <= x <= 10 for x in [*grades, threshold]):
+        raise ValueError("Оценки и порог должны быть числами от 0 до 10")
     average = sum(grades) / len(grades)
     return average, average < threshold
 
