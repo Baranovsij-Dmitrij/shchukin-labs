@@ -1,0 +1,13 @@
+# main.py — реализуйте тела функций
+def is_long_enough(password: str, min_len: int = 8) -> bool:
+    ...
+
+def has_digit(password: str) -> bool:
+    ...
+
+def has_upper_and_lower(password: str) -> bool:
+    ...
+
+def is_strong(password: str) -> bool:
+    """Сильный: длина, цифра, верхний и нижний регистр."""
+    ...
