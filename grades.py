@@ -2,7 +2,10 @@ from math import isfinite
 
 
 def summarize(text, threshold=7):
-    grades = [float(token) for token in text.split()]
+    try:
+        grades = [float(token) for token in text.split()]
+    except ValueError:
+        raise ValueError("Введите оценки числами через пробел") from None
     if not grades:
         raise ValueError("Введите хотя бы одну оценку")
     if not all(isfinite(x) and 0 <= x <= 10 for x in [*grades, threshold]):
